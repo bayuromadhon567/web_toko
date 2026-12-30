@@ -1,0 +1,189 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 520" width="700" height="520">
+  <defs>
+    <linearGradient id="redGradHero" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF334B" />
+      <stop offset="100%" stop-color="#DC2626" />
+    </linearGradient>
+    <linearGradient id="darkPhoneGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E293B" />
+      <stop offset="100%" stop-color="#090D16" />
+    </linearGradient>
+    <linearGradient id="screenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B0F19" />
+      <stop offset="60%" stop-color="#1E1E2E" />
+      <stop offset="100%" stop-color="#DC2626" stop-opacity="0.25" />
+    </linearGradient>
+    <linearGradient id="glowCircle" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#DC2626" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#991B1B" stop-opacity="0" />
+    </linearGradient>
+    <filter id="heroGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="30" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <!-- Ambient background glow circles -->
+  <circle cx="360" cy="260" r="210" fill="url(#glowCircle)" />
+  <circle cx="500" cy="180" r="140" fill="#DC2626" opacity="0.12" filter="url(#heroGlow)" />
+  <circle cx="220" cy="340" r="110" fill="#E11D48" opacity="0.1" filter="url(#heroGlow)" />
+
+  <!-- Floating decorative grid elements -->
+  <g opacity="0.15" stroke="#94A3B8" stroke-width="1" stroke-dasharray="4 6">
+    <line x1="80" y1="120" x2="620" y2="120" />
+    <line x1="80" y1="240" x2="620" y2="240" />
+    <line x1="80" y1="360" x2="620" y2="360" />
+    <line x1="160" y1="60" x2="160" y2="460" />
+    <line x1="360" y1="60" x2="360" y2="460" />
+    <line x1="540" y1="60" x2="540" y2="460" />
+  </g>
+
+  <!-- Back Phone (Tilted/Offset) -->
+  <g transform="translate(190, 80) rotate(-10)">
+    <rect x="0" y="0" width="170" height="340" rx="28" fill="#1E293B" stroke="#475569" stroke-width="3" />
+    <rect x="6" y="6" width="158" height="328" rx="24" fill="#090D16" />
+    <!-- Screen content -->
+    <rect x="12" y="12" width="146" height="316" rx="20" fill="url(#screenGrad)" />
+    <!-- Notch -->
+    <rect x="60" y="16" width="50" height="10" rx="5" fill="#000" />
+    <!-- App icons mock -->
+    <circle cx="45" cy="70" r="14" fill="#DC2626" opacity="0.8" />
+    <circle cx="85" cy="70" r="14" fill="#3B82F6" opacity="0.8" />
+    <circle cx="125" cy="70" r="14" fill="#10B981" opacity="0.8" />
+    <rect x="30" y="110" width="110" height="32" rx="8" fill="#1E293B" opacity="0.9" />
+    <rect x="30" y="155" width="110" height="70" rx="10" fill="#DC2626" opacity="0.15" stroke="#DC2626" stroke-width="1" />
+  </g>
+
+  <!-- Main Front Smartphone -->
+  <g transform="translate(300, 60)">
+    <!-- Phone Outer Body -->
+    <rect x="0" y="0" width="200" height="390" rx="36" fill="url(#darkPhoneGrad)" stroke="#334155" stroke-width="3.5" filter="drop-shadow(0 20px 30px rgba(0,0,0,0.6))" />
+    <!-- Bezel Edge Reflection -->
+    <rect x="3" y="3" width="194" height="384" rx="34" fill="none" stroke="url(#redGradHero)" stroke-width="1.5" opacity="0.7" />
+    <!-- Glass Screen -->
+    <rect x="8" y="8" width="184" height="374" rx="30" fill="#0B0F19" />
+
+    <!-- Screen UI Display -->
+    <!-- Dynamic Island / Top Camera -->
+    <rect x="75" y="18" width="50" height="14" rx="7" fill="#000000" />
+    <circle cx="108" cy="25" r="3.5" fill="#1E293B" />
+    <circle cx="88" cy="25" r="2.5" fill="#0284C7" opacity="0.8" />
+
+    <!-- Status Bar -->
+    <text x="24" y="29" fill="#E2E8F0" font-family="sans-serif" font-size="10" font-weight="bold">09:41</text>
+    <path d="M162 22 L172 22 M164 25 L170 25 M166 28 L168 28" stroke="#E2E8F0" stroke-width="1.5" stroke-linecap="round" />
+
+    <!-- Screen Banner BAYU CELL -->
+    <g transform="translate(18, 50)">
+      <rect x="0" y="0" width="164" height="96" rx="16" fill="url(#redGradHero)" />
+      <text x="14" y="28" fill="#FFF" font-family="'Plus Jakarta Sans', sans-serif" font-weight="900" font-size="14">BAYU CELL</text>
+      <text x="14" y="44" fill="#FEE2E2" font-family="sans-serif" font-size="8.5">Outlet &amp; Konter HP Modern</text>
+      <rect x="14" y="58" width="85" height="22" rx="11" fill="#FFFFFF" />
+      <text x="24" y="73" fill="#DC2626" font-family="sans-serif" font-weight="bold" font-size="9">PULSA &amp; DATA</text>
+      <circle cx="135" cy="48" r="24" fill="#FFFFFF" opacity="0.15" />
+      <path d="M135 34 L129 48 L135 48 L133 60 L143 46 L136 46 Z" fill="#FFF" />
+    </g>
+
+    <!-- Quick Digital Services Grid in Phone -->
+    <g transform="translate(18, 160)">
+      <!-- Item 1: Pulsa -->
+      <rect x="0" y="0" width="48" height="48" rx="12" fill="#1E293B" stroke="#334155" stroke-width="1" />
+      <circle cx="24" cy="18" r="9" fill="#DC2626" opacity="0.2" />
+      <text x="24" y="22" fill="#FF4D6D" font-family="sans-serif" font-size="11" font-weight="bold" text-anchor="middle">⚡</text>
+      <text x="24" y="38" fill="#94A3B8" font-family="sans-serif" font-size="7.5" font-weight="600" text-anchor="middle">Pulsa</text>
+
+      <!-- Item 2: Data -->
+      <rect x="58" y="0" width="48" height="48" rx="12" fill="#1E293B" stroke="#334155" stroke-width="1" />
+      <circle cx="82" cy="18" r="9" fill="#3B82F6" opacity="0.2" />
+      <text x="82" y="22" fill="#60A5FA" font-family="sans-serif" font-size="11" font-weight="bold" text-anchor="middle">📶</text>
+      <text x="82" y="38" fill="#94A3B8" font-family="sans-serif" font-size="7.5" font-weight="600" text-anchor="middle">Paket Data</text>
+
+      <!-- Item 3: PLN -->
+      <rect x="116" y="0" width="48" height="48" rx="12" fill="#1E293B" stroke="#334155" stroke-width="1" />
+      <circle cx="140" cy="18" r="9" fill="#EAB308" opacity="0.2" />
+      <text x="140" y="22" fill="#FACC15" font-family="sans-serif" font-size="11" font-weight="bold" text-anchor="middle">💡</text>
+      <text x="140" y="38" fill="#94A3B8" font-family="sans-serif" font-size="7.5" font-weight="600" text-anchor="middle">Token PLN</text>
+    </g>
+
+    <!-- Promo Card inside screen -->
+    <g transform="translate(18, 222)">
+      <rect x="0" y="0" width="164" height="60" rx="12" fill="#1E293B" stroke="#DC2626" stroke-width="1" stroke-opacity="0.4" />
+      <circle cx="25" cy="30" r="14" fill="#DC2626" />
+      <text x="25" y="35" fill="#FFF" font-family="sans-serif" font-size="14" text-anchor="middle">🛡️</text>
+      <text x="48" y="24" fill="#FFFFFF" font-family="sans-serif" font-weight="bold" font-size="10">Pasang Tempered Glass</text>
+      <text x="48" y="38" fill="#94A3B8" font-family="sans-serif" font-size="8.5">Presisi &amp; Rapi - Cuma Rp5.000</text>
+      <text x="48" y="50" fill="#22C55E" font-family="sans-serif" font-size="8" font-weight="bold">Ready Semua Tipe HP</text>
+    </g>
+
+    <!-- Bottom Navigation Bar Mock -->
+    <g transform="translate(18, 335)">
+      <rect x="0" y="0" width="164" height="26" rx="13" fill="#111827" />
+      <line x1="56" y1="13" x2="108" y2="13" stroke="#94A3B8" stroke-width="3" stroke-linecap="round" />
+    </g>
+  </g>
+
+  <!-- Modern Accessories Floating Elements -->
+
+  <!-- TWS Wireless Earbuds Case & Pods -->
+  <g transform="translate(80, 260)" filter="drop-shadow(0 15px 25px rgba(0,0,0,0.5))">
+    <!-- Pods Case -->
+    <rect x="0" y="0" width="110" height="85" rx="35" fill="#18181B" stroke="#DC2626" stroke-width="2" />
+    <path d="M0 40 L110 40" stroke="#27272A" stroke-width="2" />
+    <!-- Glowing LED dot -->
+    <circle cx="55" cy="54" r="3" fill="#22C55E" />
+    <text x="55" y="26" fill="#A1A1AA" font-family="sans-serif" font-size="8" font-weight="bold" text-anchor="middle" letter-spacing="1">BAYU TWS</text>
+
+    <!-- Left Earbud floating -->
+    <g transform="translate(-25, -45) rotate(15)">
+      <circle cx="18" cy="18" r="14" fill="#27272A" stroke="#DC2626" stroke-width="1.5" />
+      <rect x="13" y="24" width="10" height="28" rx="5" fill="#18181B" stroke="#3F3F46" stroke-width="1" />
+      <circle cx="18" cy="18" r="5" fill="#EF4444" />
+    </g>
+
+    <!-- Badge label -->
+    <rect x="10" y="95" width="90" height="22" rx="6" fill="#0F172A" stroke="#334155" stroke-width="1" />
+    <text x="55" y="110" fill="#F8FAFC" font-family="sans-serif" font-size="9" font-weight="bold" text-anchor="middle">Aksesoris Audio</text>
+  </g>
+
+  <!-- Fast Charger 30W & Braided Cable -->
+  <g transform="translate(520, 250)" filter="drop-shadow(0 15px 25px rgba(0,0,0,0.5))">
+    <!-- Charger Adapter Body -->
+    <rect x="20" y="20" width="85" height="95" rx="18" fill="#18181B" stroke="#DC2626" stroke-width="2" />
+    <!-- Metal Prongs -->
+    <rect x="35" y="0" width="10" height="22" rx="3" fill="#94A3B8" />
+    <rect x="75" y="0" width="10" height="22" rx="3" fill="#94A3B8" />
+    <!-- Type-C & USB Ports -->
+    <rect x="42" y="80" width="18" height="6" rx="3" fill="#090D16" stroke="#38BDF8" stroke-width="1.2" />
+    <rect x="68" y="78" width="22" height="10" rx="3" fill="#090D16" stroke="#F97316" stroke-width="1.2" />
+    <text x="62" y="55" fill="#FFFFFF" font-family="sans-serif" font-size="11" font-weight="900" text-anchor="middle">30W</text>
+    <text x="62" y="68" fill="#DC2626" font-family="sans-serif" font-size="7.5" font-weight="bold" text-anchor="middle">FAST CHARGE</text>
+
+    <!-- Braided Red & Black Cable Loop -->
+    <path d="M51 90 C51 140 130 140 130 90 C130 50 150 70 145 120" fill="none" stroke="url(#redGradHero)" stroke-width="5" stroke-linecap="round" />
+    <!-- Cable Head -->
+    <rect x="138" y="115" width="14" height="26" rx="4" fill="#27272A" stroke="#DC2626" stroke-width="1.5" />
+    <rect x="141" y="141" width="8" height="12" rx="2" fill="#CBD5E1" />
+
+    <!-- Badge label -->
+    <rect x="25" y="130" width="85" height="22" rx="6" fill="#0F172A" stroke="#334155" stroke-width="1" />
+    <text x="67" y="145" fill="#F8FAFC" font-family="sans-serif" font-size="9" font-weight="bold" text-anchor="middle">Fast Charging</text>
+  </g>
+
+  <!-- Floating Badge: Transaksi Kilat / Garansi -->
+  <g transform="translate(130, 410)" filter="drop-shadow(0 10px 18px rgba(0,0,0,0.4))">
+    <rect x="0" y="0" width="165" height="48" rx="24" fill="#0F172A" stroke="#22C55E" stroke-width="1.5" />
+    <circle cx="24" cy="24" r="14" fill="#22C55E" opacity="0.2" />
+    <text x="24" y="29" fill="#22C55E" font-family="sans-serif" font-size="16" text-anchor="middle">✓</text>
+    <text x="46" y="20" fill="#FFFFFF" font-family="sans-serif" font-size="10" font-weight="bold">Transaksi Kilat 24 Jam</text>
+    <text x="46" y="34" fill="#94A3B8" font-family="sans-serif" font-size="8.5">Pulsa &amp; Token Otomatis Masuk</text>
+  </g>
+
+  <!-- Floating Badge 2: Harga Termurah -->
+  <g transform="translate(420, 410)" filter="drop-shadow(0 10px 18px rgba(0,0,0,0.4))">
+    <rect x="0" y="0" width="180" height="48" rx="24" fill="#0F172A" stroke="#DC2626" stroke-width="1.5" />
+    <circle cx="24" cy="24" r="14" fill="#DC2626" opacity="0.2" />
+    <text x="24" y="29" fill="#EF4444" font-family="sans-serif" font-size="14" text-anchor="middle">★</text>
+    <text x="46" y="20" fill="#FFFFFF" font-family="sans-serif" font-size="10" font-weight="bold">Harga Grosir &amp; Eceran</text>
+    <text x="46" y="34" fill="#94A3B8" font-family="sans-serif" font-size="8.5">Hemat, Lengkap &amp; Bergaransi</text>
+  </g>
+</svg>

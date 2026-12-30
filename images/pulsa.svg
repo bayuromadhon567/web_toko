@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <defs>
+    <linearGradient id="bgPulsa" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E293B" />
+      <stop offset="100%" stop-color="#0F172A" />
+    </linearGradient>
+    <linearGradient id="pulsaRed" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF4D6D" />
+      <stop offset="100%" stop-color="#DC2626" />
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" rx="20" fill="url(#bgPulsa)" />
+  <!-- Glow circle -->
+  <circle cx="200" cy="140" r="90" fill="#DC2626" opacity="0.15" />
+  
+  <!-- Central Smartphone with Flash -->
+  <rect x="145" y="45" width="110" height="190" rx="20" fill="#090D16" stroke="#334155" stroke-width="2.5" />
+  <rect x="153" y="55" width="94" height="170" rx="15" fill="#18181B" />
+  <!-- Screen Header -->
+  <rect x="175" y="62" width="50" height="6" rx="3" fill="#334155" />
+  
+  <!-- Big Pulsa Lightning -->
+  <circle cx="200" cy="125" r="32" fill="url(#pulsaRed)" />
+  <path d="M202 103 L190 126 L199 126 L196 147 L211 123 L202 123 Z" fill="#FFFFFF" />
+  
+  <!-- Balance Tag -->
+  <rect x="163" y="172" width="74" height="22" rx="6" fill="#DC2626" opacity="0.2" stroke="#DC2626" stroke-width="1" />
+  <text x="200" y="187" fill="#FCA5A5" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="800" text-anchor="middle">Rp10.000+</text>
+  
+  <!-- Floating Operator Badges -->
+  <!-- Telkomsel Red Badge -->
+  <g transform="translate(45, 70)">
+    <rect width="80" height="32" rx="8" fill="#E11D48" />
+    <text x="40" y="21" fill="#FFF" font-family="sans-serif" font-size="10" font-weight="900" text-anchor="middle">TELKOMSEL</text>
+  </g>
+  <!-- Indosat Yellow Badge -->
+  <g transform="translate(40, 165)">
+    <rect width="80" height="32" rx="8" fill="#EAB308" />
+    <text x="40" y="21" fill="#000" font-family="sans-serif" font-size="10" font-weight="900" text-anchor="middle">INDOSAT</text>
+  </g>
+  <!-- XL Blue Badge -->
+  <g transform="translate(275, 70)">
+    <rect width="80" height="32" rx="8" fill="#0284C7" />
+    <text x="40" y="21" fill="#FFF" font-family="sans-serif" font-size="10" font-weight="900" text-anchor="middle">XL / AXIS</text>
+  </g>
+  <!-- Tri / Smartfren Badge -->
+  <g transform="translate(275, 165)">
+    <rect width="80" height="32" rx="8" fill="#7C3AED" />
+    <text x="40" y="21" fill="#FFF" font-family="sans-serif" font-size="9" font-weight="900" text-anchor="middle">TRI / SMART</text>
+  </g>
+  
+  <!-- Subtitle -->
+  <text x="200" y="272" fill="#94A3B8" font-family="sans-serif" font-size="12" font-weight="600" text-anchor="middle">Isi Pulsa Kilat Semua Operator • Hitungan Detik Masuk</text>
+</svg>
