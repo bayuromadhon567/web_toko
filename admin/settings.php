@@ -26,13 +26,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             'store_email'     => sanitizeInput($_POST['store_email'] ?? '')
         ];
 
-        $stmt = $db->prepare("
-            INSERT INTO settings (setting_key, setting_value) 
-            VALUES (:k, :v)
-            ON DUPLICATE KEY UPDATE setting_value = :v2
-        ");
-
-        // Untuk kompatibilitas SQLite & MySQL
+        // Upsert yang kompatibel penuh dengan SQLite & MySQL
         foreach ($keys as $k => $v) {
             $checkStmt = $db->prepare("SELECT COUNT(*) FROM settings WHERE setting_key = :k");
             $checkStmt->execute([':k' => $k]);

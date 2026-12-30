@@ -75,6 +75,7 @@ Backend menyediakan API berbasis JSON yang aman dan cepat:
 
 ## 🚀 Cara Menjalankan & Menguji
 
+### A. Lokal (XAMPP)
 1. **Jalankan XAMPP**:
    - Buka **XAMPP Control Panel**.
    - Klik **Start** pada modul **Apache** dan **MySQL**.
@@ -86,6 +87,27 @@ Backend menyediakan API berbasis JSON yang aman dan cepat:
 
 *(Catatan: Jika modul MySQL belum dinyalakan di XAMPP, sistem akan otomatis beralih ke SQLite sehingga website tetap dapat dicoba tanpa kendala).*
 
+### B. Deploy ke Vercel
+Proyek ini sudah dikonfigurasi untuk Vercel melalui `vercel.json` dan front-controller `api/index.php` (runtime `vercel-php@0.9.0`):
+
+1. **Push perubahan ke GitHub**:
+   ```bash
+   git add .
+   git commit -m "Adapt BAYU CELL for Vercel deployment"
+   git push origin main
+   ```
+2. **Import di Vercel**:
+   - Buka [vercel.com](https://vercel.com) → **Add New Project** → pilih repository `bayuromadhon567/web_toko`.
+   - Biarkan **Framework Preset** = `Other`, **Build Command** = kosong, **Output Directory** = kosong.
+   - Klik **Deploy**.
+3. **Environment Variables (Opsional / Disarankan untuk Data Permanen)**:
+   - Tanpa env var MySQL, Vercel otomatis menyalin `database/bayu_cell.sqlite` ke `/tmp/bayu_cell.sqlite` (sifat `/tmp` **sementara** — perubahan data akan reset saat container restart/redeploy).
+   - Untuk database **permanen**, hubungkan Cloud MySQL (TiDB Cloud, Aiven, Railway, dll) dan tambahkan variabel ini di **Vercel → Settings → Environment Variables**:
+     - `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASS`, `DB_NAME` (atau cukup `MYSQL_URL`)
+     - `DB_SSL=1` (jika provider MySQL mewajibkan SSL)
+     - `ADMIN_SESSION_SECRET` (string acak panjang untuk tanda tangan cookie login admin)
+   - Import `database/schema.sql` ke Cloud MySQL (atau biarkan auto-import saat akses pertama).
+
 ---
 
 ## 📁 Struktur Direktori Proyek
@@ -93,19 +115,28 @@ Backend menyediakan API berbasis JSON yang aman dan cepat:
 ```
 c:\xampp\htdocs\web_toko\
 │
+├── vercel.json             # Konfigurasi deployment & routing Vercel (vercel-php)
+├── .vercelignore           # Pengecualian file saat upload ke Vercel
+├── .gitignore              # Pengecualian file runtime & secret dari Git
 ├── index.php               # Halaman utama dengan rendering backend & integrasi DB
 ├── index.html              # Halaman utama versi client-side dengan AJAX API
+├── produk.php              # Halaman katalog produk & harga
+├── layanan.php             # Halaman layanan & servis HP
+├── tentang.php             # Halaman tentang kami
+├── kontak.php              # Halaman kontak & lokasi toko
+├── login.php               # Redirect cepat ke admin/login.php
 ├── README.md               # Dokumentasi lengkap proyek
 │
 ├── backend/
-│   ├── config.php          # Konfigurasi konstanta, helper fungsi, & session
-│   └── db.php              # Koneksi PDO (MySQL primary + SQLite auto-fallback)
+│   ├── config.php          # Konfigurasi env var, /tmp Vercel, & signed cookie auth
+│   └── db.php              # Koneksi PDO (MySQL env/lokal + SQLite auto-fallback)
 │
 ├── database/
 │   ├── schema.sql          # Skema database MySQL + data seed produk lengkap
-│   └── bayu_cell.sqlite    # File database SQLite otomatis (saat MySQL offline)
+│   └── bayu_cell.sqlite    # File database SQLite bawaan (disalin ke /tmp di Vercel)
 │
 ├── api/
+│   ├── index.php           # Front-controller router untuk Vercel Serverless
 │   ├── settings.php        # Endpoint API Pengaturan Toko
 │   ├── categories.php      # Endpoint API Kategori Produk
 │   ├── products.php        # Endpoint API Produk (Search & Sort)

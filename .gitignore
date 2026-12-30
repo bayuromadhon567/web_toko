@@ -1,0 +1,19 @@
+# Vercel
+.vercel
+
+# Environment variables
+.env
+.env.*
+
+# Runtime sessions (lokal XAMPP)
+backend/sessions/*
+!backend/sessions/.gitkeep
+
+# Uploads sementara
+uploads/*
+!uploads/.gitkeep
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini

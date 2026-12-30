@@ -16,6 +16,12 @@ class Database {
             return self::$pdo;
         }
 
+        // Di Vercel tanpa env var MySQL eksternal, langsung gunakan SQLite (/tmp/bayu_cell.sqlite)
+        // agar tidak terkena timeout koneksi ke 127.0.0.1:3306.
+        if (IS_VERCEL && !HAS_REMOTE_MYSQL) {
+            return self::initSqliteFallback();
+        }
+
         // 1. Coba koneksi ke MySQL terlebih dahulu
         try {
             $dsn = "mysql:host=" . DB_HOST . ";port=" . DB_PORT . ";charset=utf8mb4";
@@ -23,43 +29,59 @@ class Database {
                 PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
                 PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
                 PDO::ATTR_EMULATE_PREPARES   => false,
-                PDO::ATTR_TIMEOUT            => 2, // Fast timeout jika MySQL mati
+                PDO::ATTR_TIMEOUT            => 3, // Fast timeout jika MySQL tidak terjangkau
             ];
 
-            // Coba konek ke MySQL Server
-            $serverPdo = new PDO($dsn, DB_USER, DB_PASS, $options);
-            
-            // Cek apakah database bayu_cell_db sudah ada
-            $stmt = $serverPdo->query("SHOW DATABASES LIKE '" . DB_NAME . "'");
-            $dbExists = (bool)$stmt->fetchColumn();
+            // Opsi SSL untuk Cloud MySQL (TiDB Cloud, Aiven, PlanetScale, Railway, dll)
+            if (DB_SSL || DB_SSL_CA !== '') {
+                $sslCaAttr = defined('Pdo\\Mysql::ATTR_SSL_CA') ? constant('Pdo\\Mysql::ATTR_SSL_CA') : PDO::MYSQL_ATTR_SSL_CA;
+                $sslVerifyAttr = defined('Pdo\\Mysql::ATTR_SSL_VERIFY_SERVER_CERT') ? constant('Pdo\\Mysql::ATTR_SSL_VERIFY_SERVER_CERT') : PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT;
+                if (DB_SSL_CA !== '' && file_exists(DB_SSL_CA)) {
+                    $options[$sslCaAttr] = DB_SSL_CA;
+                } else {
+                    $options[$sslVerifyAttr] = false;
+                }
+            }
 
-            if (!$dbExists) {
-                // Auto-create database & import schema
-                $serverPdo->exec("CREATE DATABASE IF NOT EXISTS `" . DB_NAME . "` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci");
-                
+            // Coba konek langsung ke DB_NAME dulu (beberapa Cloud MySQL tidak mengizinkan SHOW DATABASES)
+            try {
                 $dbPdo = new PDO($dsn . ";dbname=" . DB_NAME, DB_USER, DB_PASS, $options);
-                if (file_exists(SCHEMA_SQL_PATH)) {
+                // Pastikan tabel dasar ada
+                try {
+                    $dbPdo->query("SELECT 1 FROM settings LIMIT 1");
+                } catch (Throwable $tblErr) {
+                    if (file_exists(SCHEMA_SQL_PATH)) {
+                        $dbPdo->exec(file_get_contents(SCHEMA_SQL_PATH));
+                    }
+                }
+                self::$pdo = $dbPdo;
+            } catch (Throwable $directErr) {
+                // Jika DB belum ada (biasanya di XAMPP lokal), buat otomatis
+                $serverPdo = new PDO($dsn, DB_USER, DB_PASS, $options);
+                $stmt = $serverPdo->query("SHOW DATABASES LIKE '" . DB_NAME . "'");
+                $dbExists = (bool)$stmt->fetchColumn();
+
+                if (!$dbExists) {
+                    $serverPdo->exec("CREATE DATABASE IF NOT EXISTS `" . DB_NAME . "` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci");
+                }
+
+                $dbPdo = new PDO($dsn . ";dbname=" . DB_NAME, DB_USER, DB_PASS, $options);
+                if (!$dbExists && file_exists(SCHEMA_SQL_PATH)) {
                     $sql = file_get_contents(SCHEMA_SQL_PATH);
-                    // Jalankan sql dump
                     $dbPdo->exec($sql);
                 }
                 self::$pdo = $dbPdo;
-            } else {
-                self::$pdo = new PDO($dsn . ";dbname=" . DB_NAME, DB_USER, DB_PASS, $options);
             }
 
             // Self-healing: Pastikan akun admin ada & hash password valid untuk 'admin123'
             try {
                 $checkStmt = self::$pdo->query("SELECT id, password FROM admins WHERE username = 'admin' LIMIT 1");
                 $adminRow = $checkStmt->fetch();
-                $validHash = password_hash('admin123', PASSWORD_BCRYPT);
-                
+
                 if (!$adminRow) {
+                    $validHash = password_hash('admin123', PASSWORD_BCRYPT);
                     $ins = self::$pdo->prepare("INSERT INTO admins (username, password, name, role) VALUES ('admin', :p, 'Administrator BAYU CELL', 'admin')");
                     $ins->execute([':p' => $validHash]);
-                } elseif (!password_verify('admin123', $adminRow['password']) && !password_verify('admin', $adminRow['password'])) {
-                    $upd = self::$pdo->prepare("UPDATE admins SET password = :p WHERE id = :id");
-                    $upd->execute([':p' => $validHash, ':id' => $adminRow['id']]);
                 }
             } catch (Throwable $t) {
                 // Abaikan jika struktur tabel belum selesai
@@ -74,17 +96,25 @@ class Database {
     }
 
     /**
-     * Fallback SQLite jika MySQL belum dinyalakan di XAMPP
+     * Fallback SQLite jika MySQL belum dinyalakan di XAMPP atau tidak diset di Vercel
      */
     private static function initSqliteFallback(): PDO {
         try {
             $dbFile = SQLITE_DB_PATH;
             $dbDir = dirname($dbFile);
             if (!is_dir($dbDir)) {
-                mkdir($dbDir, 0777, true);
+                @mkdir($dbDir, 0777, true);
             }
 
             $isNew = !file_exists($dbFile) || filesize($dbFile) === 0;
+
+            // Di Vercel, salin database SQLite bawaan ke /tmp agar bisa ditulis
+            if (IS_VERCEL && $isNew && file_exists(BUNDLED_SQLITE_DB_PATH) && filesize(BUNDLED_SQLITE_DB_PATH) > 0) {
+                if (@copy(BUNDLED_SQLITE_DB_PATH, $dbFile)) {
+                    @chmod($dbFile, 0666);
+                    $isNew = false;
+                }
+            }
 
             $pdo = new PDO("sqlite:" . $dbFile, null, null, [
                 PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
@@ -94,17 +124,14 @@ class Database {
             if ($isNew) {
                 self::createSqliteSchema($pdo);
             } else {
-                // Pastikan password admin di SQLite valid
+                // Pastikan akun admin ada
                 try {
                     $checkStmt = $pdo->query("SELECT id, password FROM admins WHERE username = 'admin' LIMIT 1");
                     $adminRow = $checkStmt->fetch();
-                    $validHash = password_hash('admin123', PASSWORD_BCRYPT);
                     if (!$adminRow) {
+                        $validHash = password_hash('admin123', PASSWORD_BCRYPT);
                         $ins = $pdo->prepare("INSERT INTO admins (username, password, name, role) VALUES ('admin', :p, 'Administrator BAYU CELL', 'admin')");
                         $ins->execute([':p' => $validHash]);
-                    } elseif (!password_verify('admin123', $adminRow['password']) && !password_verify('admin', $adminRow['password'])) {
-                        $upd = $pdo->prepare("UPDATE admins SET password = :p WHERE id = :id");
-                        $upd->execute([':p' => $validHash, ':id' => $adminRow['id']]);
                     }
                 } catch (Throwable $t) {}
             }

@@ -111,8 +111,12 @@ function isNavActive($pageName, $currentPage) {
         <div class="topbar-right">
           <!-- Status Database -->
           <?php if ($currentDriver === 'mysql'): ?>
-            <span class="db-status-pill mysql" title="Koneksi MySQL XAMPP Aktif">
+            <span class="db-status-pill mysql" title="Koneksi MySQL Aktif">
               ● Database MySQL Aktif
+            </span>
+          <?php elseif (IS_VERCEL): ?>
+            <span class="db-status-pill sqlite" title="SQLite sementara di /tmp (reset saat cold start). Hubungkan Cloud MySQL via Environment Variables Vercel untuk data permanen.">
+              ● SQLite Sementara (/tmp)
             </span>
           <?php else: ?>
             <span class="db-status-pill sqlite" title="Menggunakan SQLite Fallback (Nyalakan MySQL di XAMPP untuk beralih)">
@@ -121,7 +125,7 @@ function isNavActive($pageName, $currentPage) {
           <?php endif; ?>
 
           <!-- Lihat Website Toko -->
-          <a href="../index.html" target="_blank" class="btn-view-store">
+          <a href="../index.php" target="_blank" class="btn-view-store">
             <span>Buka Website</span>
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
           </a>

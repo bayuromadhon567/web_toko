@@ -1,0 +1,35 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "api/*.php": {
+      "runtime": "vercel-php@0.9.0",
+      "includeFiles": "{*.php,admin/**,backend/**,database/**}"
+    }
+  },
+  "routes": [
+    {
+      "src": "^/(css|js|images)/(.*)$",
+      "dest": "/$1/$2"
+    },
+    {
+      "src": "^/admin/(css|js)/(.*)$",
+      "dest": "/admin/$1/$2"
+    },
+    {
+      "src": "^/index\\.html$",
+      "dest": "/index.html"
+    },
+    {
+      "src": "^/favicon\\.svg$",
+      "dest": "/images/favicon.svg"
+    },
+    {
+      "src": "^/api/(categories|contact|order|products|services|settings)\\.php$",
+      "dest": "/api/$1.php"
+    },
+    {
+      "src": "^/(.*)$",
+      "dest": "/api/index.php"
+    }
+  ]
+}

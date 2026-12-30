@@ -17,7 +17,7 @@ try {
         FROM categories c
         LEFT JOIN products p ON p.category_id = c.id AND p.is_active = 1
         WHERE c.is_active = 1
-        GROUP BY c.id
+        GROUP BY c.id, c.slug, c.name, c.icon, c.sort_order
         ORDER BY c.sort_order ASC, c.id ASC
     ");
     $categories = $stmt->fetchAll();

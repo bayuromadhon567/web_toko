@@ -6,12 +6,8 @@
 
 require_once __DIR__ . '/../backend/db.php';
 
-if (php_sapi_name() !== 'cli' && session_status() === PHP_SESSION_NONE) {
-    session_start();
-}
-
 // Jika sudah login, langsung ke dashboard
-if (!empty($_SESSION['bayu_admin_id'])) {
+if (getAuthenticatedAdmin() !== null) {
     header('Location: index.php');
     exit;
 }
@@ -92,12 +88,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
 
             if ($isValid && $admin) {
-                // Set session admin
-                $_SESSION['bayu_admin_id'] = $admin['id'];
-                $_SESSION['bayu_admin_username'] = $admin['username'];
-                $_SESSION['bayu_admin_name'] = $admin['name'];
-                $_SESSION['bayu_admin_role'] = $admin['role'];
-                $_SESSION['bayu_admin_logged'] = true;
+                // Set session admin + signed cookie untuk Vercel Serverless
+                setAdminAuthSession($admin);
 
                 header('Location: index.php');
                 exit;
@@ -128,7 +120,7 @@ $settings = getStoreSettings();
   <div class="login-wrapper">
     <div class="login-card">
       <div class="login-header">
-        <a href="../index.html" class="login-logo-link">
+        <a href="../index.php" class="login-logo-link">
           <img src="../images/logo.svg" alt="BAYU CELL" class="login-logo-img" />
         </a>
         <h2 class="login-title">Admin Dashboard</h2>
@@ -190,7 +182,7 @@ $settings = getStoreSettings();
             🔄 Reset Ulang Password ke Default
           </a>
         </div>
-        <a href="../index.html" class="back-home-link">← Kembali ke Halaman Utama Toko</a>
+        <a href="../index.php" class="back-home-link">← Kembali ke Halaman Utama Toko</a>
       </div>
     </div>
   </div>
